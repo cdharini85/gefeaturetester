@@ -38,8 +38,8 @@ gefeaturetester/
 ### 2. Environment Configuration & `AGENT_ENGINE_ID` Lifecycle
 Ensure your `.env` file contains your Google Cloud Project and Location:
 ```env
-GOOGLE_CLOUD_PROJECT=data-science-464008
-GOOGLE_CLOUD_LOCATION=us-central1
+GOOGLE_CLOUD_PROJECT=your-project-id
+GOOGLE_CLOUD_LOCATION=region
 AGENT_ENGINE_ID=dummy-engine-id
 ```
 
@@ -74,8 +74,8 @@ For a comprehensive, step-by-step walkthrough of how this agent was set up with 
 To trigger a fresh, non-blocking deployment to your Vertex AI runtime with secure identity:
 ```bash
 agents-cli deploy \
-  --project data-science-464008 \
-  --region us-central1 \
+  --project your-project-id \
+  --region region \
   --agent-identity \
   --no-wait \
   --no-confirm-project \
@@ -84,14 +84,14 @@ agents-cli deploy \
 ```
 Verify the status of your build:
 ```bash
-agents-cli deploy --status --project data-science-464008 --region us-central1
+agents-cli deploy --status --project your-project-id --region region
 ```
 
 ### 2. Publish to Gemini Enterprise Catalog
 Register the deployed Reasoning Engine ID directly with your Gemini Enterprise App:
 ```bash
 agents-cli publish gemini-enterprise \
-  --gemini-enterprise-app-id projects/410895463106/locations/global/collections/default_collection/engines/ge-dharinic_1779170429835 \
+  --gemini-enterprise-app-id projects/your-project-id/locations/global/collections/default_collection/engines/your-engine-id \
   --display-name "Gemini Enterprise Feature Tester" \
   --description "An agent that answers questions about Google Cloud features and Gemini Enterprise."
 ```
